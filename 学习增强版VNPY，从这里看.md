@@ -26,7 +26,7 @@
 * win 目录， windows下，rpc客户端远程界面，用于远程连接服务器的所有运行账号，查看它们的运行策略，状态，仓位是否一致，平衡仓位，新增策略（本地json文件载入），启停和移除策略，生成缓存和数据切片等。
 
 4. vnpy目录：
-* amap， rabbitmq的通信接口，用于分布式运行与通信，web界面与账号运行服务通信，行情广播与接收等。
+* amap， 参照quantaxis的rabbitmq的通信接口，用于分布式运行与通信，web界面与账号运行服务通信，行情广播与接收等。
 * api，所有vnpy的gateway前置API定义。有通用的restAPI和websocketapi，也有专用的c++封装转换的api，如ctp/xtp等。
 * app, 所有的vnpy应用。
   - account_recorder, 账号记录器，把当前运行账号的资金净值，委托记录，成交记录，持仓记录，策略的持仓，统统写入到mongodb中，便于web界面查看。
@@ -35,4 +35,13 @@
   - cta_stock, 股票领域的cta_engine,支持多个vt_symbol导入到一个策略实例中。
   - cta_strategy_pro，增强版的期货cta_engine， 支持多个vt_symbol行情=>策略实例，支持自定义套利合约，支持tdx/天勤 99指数行情。支持组合回测， 它也可以做港股美股。
   - index_tick_publisher, 指数行情推送器，从tdx/天勤订阅指数行情，推送至rabbitMQ,再传递至所有的运行账号。
-  - chart, vnpy自带
+  - chart, vnpy自带图表。
+  - component, 增强版组件，这里是华富资产开源的组件，提供了cta_line_bar, cta_renko_bar等K线类， 提供了fund_kline资金K线类，提供了policy策略执行辅助，提供了position多空持仓组件， 提供了grid_trade网格组件和持久化组件。
+  - gateway, 就是所有的接入网关了。这里对ctp_gateway, xtp_gateway, futuGateway, ibGateway, binanceGateway, binancefGateway做了大量的功能和稳定性加固增强。
+  - rpc, vnpy原版的远程交互接口。
+  - task， 增强版的celery分布式回测基础组件。
+  - trader， GUI图形界面、主引擎、标准化定义、Object对象，Utility工具， 华富开源了：
+     1) util_wechat.py 微信通知，同时发送给一人、多人
+     2）util_logger.py 日志
+     3）util_monitor.py 无界面的账号、持仓、委托、成交记录等日志。
+     4) ui/kline 移植自1.9x版本华富增强版，包括多周期K线同时展现，策略切片展现，成交信号、逻辑信号展现等，供回测、实盘查看K线。
